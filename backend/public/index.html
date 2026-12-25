@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graphical Password Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page 1: Enter Page -->
+  <div id="enterPage" class="page active">
+    <div class="hero">
+      <h1 class="title">Graphical Password Manager</h1>
+      <button id="enterBtn" class="entry-btn">Entry</button>
+    </div>
+  </div>
+
+  <!-- Page 2: Options Page -->
+  <div id="optionsPage" class="page">
+    <h1>Choose Your Authentication Method</h1>
+    <div class="options-grid">
+      <button class="optionBtn" data-method="images">🖼️ Images</button>
+      <button class="optionBtn" data-method="gestures">📹 Gestures</button>
+      <button class="optionBtn" data-method="pattern">🔗 Pattern</button>
+      <button class="optionBtn" data-method="emojis">😊 Emojis</button>
+    </div>
+    <a href="#" id="forgotLink" class="link">Forgot Password?</a>
+  </div>
+
+  <!-- Auth Sections (Login Only) -->
+  <div id="authSection" class="page">
+    <div class="auth-container">
+      <h2 id="methodTitle">Authenticate with Images</h2>
+      <form class="auth-form">
+        <div class="input-group">
+          <label for="username">👤 Username</label>
+          <input type="text" id="username" placeholder="Enter your username" required>
+        </div>
+        <canvas id="passwordCanvas" width="400" height="300" style="display:none;"></canvas>
+        <video id="gestureVideo" width="400" height="300" style="display:none;"></video>
+        <div id="emojiGrid" style="display:none;"></div>
+        <p id="instructions" class="instructions">Follow the instructions for your method.</p>
+        <div class="button-group">
+          <button id="loginBtn" class="btn-primary">Login</button>
+        </div>
+        <button id="backBtn" class="btn-outline">← Back to Options</button>
+      </form>
+      <p id="message" class="message"></p>
+    </div>
+  </div>
+
+  <!-- Forgot Section -->
+  <div id="forgotSection" class="page">
+    <div class="auth-container">
+      <h2>🔑 Forgot Password?</h2>
+      <form class="auth-form">
+        <div class="input-group">
+          <label for="forgotMobile">📱 Mobile Number</label>
+          <input type="text" id="forgotMobile" placeholder="Enter your mobile number" required>
+        </div>
+        <button id="sendOtpBtn" class="btn-primary">Send OTP</button>
+        <div class="input-group" style="display:none;" id="otpGroup">
+          <label for="otpInput">🔢 OTP (Expires in <span id="timer">60</span>s)</label>
+          <input type="text" id="otpInput" placeholder="Enter OTP" required>
+        </div>
+        <button id="verifyOtpBtn" class="btn-secondary" style="display:none;">Verify OTP</button>
+        <button id="backToOptionsBtn" class="btn-outline">← Back to Options</button>
+      </form>
+      <p id="forgotMessage" class="message"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
